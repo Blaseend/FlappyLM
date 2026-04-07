@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Flappy Preview</title>
+  <link rel="stylesheet" href="/preview/preview.css" />
+</head>
+<body>
+  <main class="preview-layout">
+    <section class="preview-panel">
+      <div class="preview-copy">
+        <p class="preview-kicker">Локальный стенд</p>
+        <h1>Предпросмотр `flappy.js`</h1>
+        <p class="preview-note">
+          Здесь грузится текущий файл <code>/flappy.js</code> и мокается WordPress API. Меняй JS, перезагружай страницу и проверяй поведение игры перед загрузкой на сайт.
+        </p>
+      </div>
+
+      <div class="preview-controls">
+        <label class="preview-field">
+          <span>Лучший результат в мок-API</span>
+          <div class="preview-inline">
+            <input id="previewBestScore" type="number" min="0" value="0" />
+            <button id="previewApplyBest" type="button">Применить</button>
+          </div>
+        </label>
+
+        <div class="preview-inline">
+          <button id="previewResetState" type="button">Сбросить мок</button>
+          <span id="previewStateText" class="preview-state">best_score = 0</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="preview-stage">
+      <div class="flappy-game-wrap">
+        <div class="flappy-game-head">
+          <div class="flappy-metric">
+            <span class="flappy-metric__label">Ваш рекорд</span>
+            <span class="flappy-best-score">0 балла</span>
+          </div>
+
+          <div class="flappy-actions">
+            <button class="flappy-btn flappy-btn-pause" hidden type="button" title="Пауза">II</button>
+            <button class="flappy-btn flappy-btn-fullscreen" type="button" title="На весь экран">[]</button>
+          </div>
+        </div>
+
+        <div class="flappy-canvas-wrap">
+          <canvas id="flappy-canvas" width="1200" height="750"></canvas>
+
+          <div class="flappy-overlay">
+            <div class="flappy-overlay__card">
+              <p class="flappy-label">Flappy Логомашина</p>
+              <h2>Локальный прогон WordPress-виджета</h2>
+              <p>Нажми «Играть» и проверь сценарий ровно на том `flappy.js`, который будешь выкладывать.</p>
+              <button class="flappy-start-btn" type="button">Играть</button>
+            </div>
+          </div>
+
+          <div class="flappy-score">
+            Результат
+            <span class="flappy-score-value">0 балла</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="previewLightbox" class="preview-lightbox" hidden>
+    <div class="preview-lightbox__backdrop" data-close-preview="true"></div>
+    <div class="preview-lightbox__panel">
+      <button class="preview-lightbox__close" data-close-preview="true" type="button" aria-label="Закрыть">×</button>
+
+      <div id="flappy-result" class="flappy-popup">
+        <p class="flappy-popup__eyebrow">Результат</p>
+        <h2 class="flappy-popup__score">0 баллов</h2>
+        <p class="flappy-popup__subtitle">Закрепи бонус за заявкой — он действует при покупке курса.</p>
+
+        <div class="flappy-popup__bonuses">
+          <div class="js-flappy-popup-bonuses"></div>
+        </div>
+
+        <div class="js-flappy-top1 flappy-popup__top1" style="display:none">
+          <h3>ТОП-1 за всё время</h3>
+          <p>Открыт доступ в закрытый Telegram-канал с полезными материалами.</p>
+          <a class="js-flappy-telegram preview-telegram" href="https://t.me/logomachine" target="_blank" rel="noopener noreferrer" style="display:none">
+            Перейти в Telegram
+          </a>
+        </div>
+
+        <div class="flappy-popup__actions">
+          <button class="js-flappy-fix-bonus preview-primary" type="button">Закрепить бонусы</button>
+          <button class="js-flappy-retry preview-secondary" type="button">Играть снова</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/preview/runtime.js"></script>
+  <script src="/flappy.js"></script>
+</body>
+</html>

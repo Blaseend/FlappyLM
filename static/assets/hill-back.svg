@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 120" width="320" height="120" role="img" aria-labelledby="title desc">
+  <title id="title">Back Hill Template</title>
+  <desc id="desc">Distant hill layer for parallax backgrounds.</desc>
+  <g id="hill-back" fill="none" fill-rule="evenodd">
+    <g id="hill-layer" fill="#95D99E">
+      <path d="M0 72C44 40 90 32 130 60C163 82 193 86 228 62C259 40 289 40 320 62V120H0V72Z" />
+    </g>
+  </g>
+</svg>

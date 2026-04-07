@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="400" height="500" role="img" aria-labelledby="title desc">
+  <title id="title">Panel Frame Template</title>
+  <desc id="desc">Neutral frame for start and game-over overlays.</desc>
+  <g id="panel-frame" fill="none" fill-rule="evenodd">
+    <g id="panel-border">
+      <rect x="12" y="12" width="376" height="476" rx="28" fill="#FFFFFF" stroke="#2A3A4D" stroke-width="4" />
+    </g>
+    <g id="panel-inner" opacity="0.35">
+      <rect x="32" y="32" width="336" height="436" rx="20" stroke="#6E7F93" stroke-width="2" stroke-dasharray="8 8" />
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title desc">
+  <title id="title">Bird Template</title>
+  <desc id="desc">Modular bird asset for flappy-style games.</desc>
+  <g id="bird" fill="none" fill-rule="evenodd">
+    <g id="body">
+      <ellipse cx="62" cy="69" rx="38" ry="33" fill="#FFD24D" stroke="#253247" stroke-width="4" />
+    </g>
+    <g id="wing">
+      <ellipse cx="51" cy="77" rx="19" ry="13" fill="#F7A92F" stroke="#253247" stroke-width="4" />
+    </g>
+    <g id="eye">
+      <circle cx="78" cy="57" r="10" fill="#FFFFFF" stroke="#253247" stroke-width="4" />
+      <circle cx="81" cy="58" r="4" fill="#253247" />
+    </g>
+    <g id="beak">
+      <polygon points="96,70 114,64 96,58" fill="#FF8A3D" stroke="#253247" stroke-width="4" stroke-linejoin="round" />
+    </g>
+  </g>
+</svg>

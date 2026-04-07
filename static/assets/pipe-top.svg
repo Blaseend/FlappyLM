@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 300" width="120" height="300" role="img" aria-labelledby="title desc">
+  <title id="title">Pipe Top Template</title>
+  <desc id="desc">Top obstacle segment with scalable cap and body.</desc>
+  <g id="pipe-top" fill="none" fill-rule="evenodd">
+    <g id="pipe-body">
+      <rect x="28" y="0" width="64" height="252" fill="#35C96A" stroke="#1B3F2A" stroke-width="4" />
+      <rect x="78" y="0" width="14" height="252" fill="#23A957" />
+    </g>
+    <g id="pipe-cap">
+      <rect x="18" y="238" width="84" height="32" rx="4" fill="#35C96A" stroke="#1B3F2A" stroke-width="4" />
+      <rect x="82" y="238" width="20" height="32" fill="#23A957" />
+    </g>
+  </g>
+</svg>

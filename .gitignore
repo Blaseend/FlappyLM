@@ -1,0 +1,6 @@
+.env
+.DS_Store
+dist/
+BandersnatchInteractive/
+static/assets.rar
+*.log

@@ -1,0 +1,122 @@
+﻿<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <title>Flappy Логомашина</title>
+  <link rel="stylesheet" href="./static/style.css" />
+</head>
+<body>
+  <main class="landing" id="landingRoot">
+    <section class="offer-column" aria-label="Оффер и условия">
+      <h1 class="landing-title">Сыграй в Flappy Логомашину — открой грант на 15 000 ₽ и 2 курса в подарок</h1>
+      <p class="landing-subtitle">Подарки закрепляются за заявкой и действуют при покупке курса.</p>
+
+      <div class="offer-card">
+        <h2>Что можно открыть по результату</h2>
+        <ul class="reward-list">
+          <li><strong>30+ баллов</strong> — бонус к покупке: грант на обучение до 15 000 ₽ (скидка на оплату курса)</li>
+          <li><strong>50+ баллов</strong> — бонус к покупке: 2 курса в подарок — «Английский для дизайнеров» + «Нейросети для дизайнеров»</li>
+          <li><strong>ТОП-1 за всё время</strong> — доступ в закрытый Telegram-канал «чемпионов» (не влияет на призы)</li>
+        </ul>
+
+        <button id="claimBonusLandingBtn" class="primary-btn" type="button">Закрепить бонус</button>
+        <p class="offer-note">Активируем бонусы только после покупки курса.</p>
+      </div>
+
+      <div class="conditions" id="conditions">
+        <h3>Условия</h3>
+        <ul>
+          <li>Бонус закрепляется после отправки заявки и фиксируется по телефону/email.</li>
+          <li>Призы действуют и активируются только при покупке курса.</li>
+          <li>Срок действия закрепленного бонуса: <span id="bonusDaysText">7</span> дней.</li>
+          <li>1 заявка = 1 комплект бонусов.</li>
+          <li>ТОП-1 за всё время — отдельный бонус (закрытый канал), не влияет на призы по баллам.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="game-column" aria-label="Виджет игры">
+      <div class="game-shell">
+        <div id="app" class="game-app" aria-label="Flappy game container">
+          <canvas id="gameCanvas" aria-label="Flappy game" role="img"></canvas>
+
+          <div id="overlay" class="overlay start" aria-live="polite">
+            <div class="overlay-card">
+              <h2 id="overlayTitle">Flappy Логомашина</h2>
+              <p id="overlaySubtitle">Нажми или тапни, чтобы начать</p>
+
+              <div id="gameOverContent" class="gameover-content hidden">
+                <p class="session-best">Лучший за сессию: <strong id="bestScore">0</strong></p>
+
+                <div class="bonus-block">
+                  <h3>Ваши бонусы</h3>
+                  <p id="bonusEmpty" class="bonus-empty hidden">Бонусы пока не открыты. Набери 30+ для гранта или 50+ для 2 курсов.</p>
+                  <ul id="bonusList" class="bonus-list"></ul>
+                </div>
+
+                <div id="top1Badge" class="top1-badge hidden">
+                  <p class="top1-title">🏆 ТОП-1 за всё время!</p>
+                  <p>Открыт доступ в закрытый Telegram-канал с полезными материалами.</p>
+                  <a id="telegramBtn" class="telegram-btn" href="#" target="_blank" rel="noopener noreferrer">Перейти в Telegram</a>
+                </div>
+
+                <a class="conditions-link" href="#conditions">Условия</a>
+              </div>
+
+              <div id="overlayActions" class="overlay-actions hidden">
+                <button id="restartBtn" class="primary-btn" type="button">Играть снова</button>
+                <button id="claimBtn" class="ghost-btn" type="button">Закрепить бонус</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="today-top">Лучший результат за сегодня: <strong id="todayTopScoreValue">0</strong></p>
+    </section>
+  </main>
+
+  <div id="claimModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="claimModalTitle">
+    <div class="modal-panel" role="document">
+      <button id="claimModalClose" class="modal-close" type="button" aria-label="Закрыть">×</button>
+
+      <div id="claimFormView">
+        <h2 id="claimModalTitle">Закрепить бонус</h2>
+        <p class="modal-subtitle">Заполни форму, и мы закрепим бонус за заявкой.</p>
+
+        <form id="claimForm" novalidate>
+          <label>
+            Имя
+            <input id="claimName" name="name" type="text" required maxlength="80" autocomplete="name" />
+          </label>
+
+          <label>
+            Телефон
+            <input id="claimPhone" name="phone" type="tel" required maxlength="30" autocomplete="tel" />
+          </label>
+
+          <label>
+            Email
+            <input id="claimEmail" name="email" type="email" required maxlength="120" autocomplete="email" />
+          </label>
+
+          <p id="claimScoreHint" class="claim-score-hint"></p>
+          <button class="primary-btn form-submit" type="submit">Закрепить бонус</button>
+        </form>
+
+        <p class="modal-footnote">Закрепим бонус за заявкой. Активируем его только после покупки курса.</p>
+      </div>
+
+      <div id="claimDoneView" class="hidden">
+        <h2>Готово</h2>
+        <p>Бонус закреплен. Менеджер пришлет условия и напомнит про срок действия.</p>
+        <button id="claimDoneClose" class="primary-btn" type="button">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./config.js"></script>
+  <script src="./static/game.js"></script>
+</body>
+</html>

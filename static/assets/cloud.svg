@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 90" width="180" height="90" role="img" aria-labelledby="title desc">
+  <title id="title">Cloud Template</title>
+  <desc id="desc">Reusable cloud element for sky decoration.</desc>
+  <g id="cloud" fill="none" fill-rule="evenodd">
+    <g id="cloud-shape" fill="#FFFFFF" stroke="#B8D9EF" stroke-width="3">
+      <ellipse cx="52" cy="54" rx="36" ry="20" />
+      <ellipse cx="90" cy="42" rx="44" ry="26" />
+      <ellipse cx="132" cy="54" rx="30" ry="18" />
+    </g>
+  </g>
+</svg>

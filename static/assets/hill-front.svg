@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 150" width="360" height="150" role="img" aria-labelledby="title desc">
+  <title id="title">Front Hill Template</title>
+  <desc id="desc">Near hill layer for parallax foreground decoration.</desc>
+  <g id="hill-front" fill="none" fill-rule="evenodd">
+    <g id="hill-layer" fill="#74C889">
+      <path d="M0 92C52 60 102 60 148 90C188 116 222 120 266 94C302 72 332 72 360 88V150H0V92Z" />
+    </g>
+  </g>
+</svg>
